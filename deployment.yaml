@@ -1,0 +1,51 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: secret-reader
+  namespace: app
+rules:
+- apiGroups: [""]
+  resources: ["secrets", "configmaps"]
+  verbs: ["get", "list", "watch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: secret-reader-binding
+  namespace: app
+subjects:
+- kind: ServiceAccount
+  name: default
+  namespace: app
+roleRef:
+  kind: Role
+  name: secret-reader
+  apiGroup: rbac.authorization.k8s.io
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: personal-sample-operator-sync
+  namespace: app
+  labels:
+      app: personal-sample-operator-sync
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: personal-sample-operator-sync
+  template:
+    metadata:
+      labels:
+         app: personal-sample-operator-sync
+    spec: 
+      containers:
+      - name: personal-sample-operator-sync
+        image: docker.io/catallicpankaj/personal-sample-operator-sync:latest
+        ports:
+        - containerPort: 8080
+        env:
+        - name: SPRING_PROFILES_ACTIVE
+          value: "default"
+
+

@@ -1,0 +1,30 @@
+spring:
+  application:
+    name: personal-sample-operator-sync
+
+  config:
+    import: "optional:kubernetes:"
+
+  cloud:
+    kubernetes:
+      reload:
+        enabled: true
+        monitoring-secrets: true
+        mode: event
+        period: 1000ms
+        strategy: refresh
+
+      secrets:
+        enabled: true
+        namespace: app
+        sources:
+          - name: my-secrets
+            namespace: app
+          - name: another-secret
+            namespace: app
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,refresh

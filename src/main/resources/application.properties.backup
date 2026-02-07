@@ -1,0 +1,26 @@
+spring.application.name=personal-sample-operator-sync
+
+management.endpoints.web.exposure.include=health,info,refresh
+
+
+# Import multiple secrets using spring.config.import
+spring.config.import[0]=optional:kubernetes:my-secrets
+spring.config.import[1]=optional:kubernetes:another-secret
+
+spring.cloud.kubernetes.reload.enabled=true
+spring.cloud.kubernetes.reload.monitoring-secrets=true
+spring.cloud.kubernetes.reload.mode=event
+spring.cloud.kubernetes.reload.period=1000
+spring.cloud.kubernetes.reload.strategy=refresh
+
+spring.cloud.kubernetes.secrets.enabled=true
+spring.cloud.kubernetes.secrets.namespace=app
+
+#password=password
+#username=username
+#ldap.password=ldappassword
+#ldap.username=ldapusername
+
+
+
+
