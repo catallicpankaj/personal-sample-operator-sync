@@ -1,3 +1,8 @@
+# Detailed Blog
+
+Bridging Vault and Kubernetes: Building a Custom Operator for Secrets Synchronization/Rotation — Zero Downtime (HashiCorp Vault + Operator + K8s + SpringBoot): 
+https://pankajtechblogs.dev/bridging-vault-and-kubernetes-building-a-custom-operator-for-secrets-synchronization-rotation-b328861188d5
+
 # Personal Sample Operator Sync
 
 Spring Boot 4.x application demonstrating dynamic Kubernetes Secret refresh using `@RefreshScope` and Spring Cloud Kubernetes.
